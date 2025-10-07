@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 EcoEmpire - Ultimate Climate Strategy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background 1s ease;
+            min-height: 100vh;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #2d6a4f;
+        }
+
+        h1 {
+            color: #1b4332;
+            font-size: 2.2em;
+            margin-bottom: 8px;
+        }
+
+        .year-display {
+            font-size: 1.3em;
+            color: #40916c;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .income-display {
+            background: linear-gradient(135deg, #52b788 0%, #2d6a4f 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .income-breakdown {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .income-item {
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #52b788 0%, #2d6a4f 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card.warning {
+            background: linear-gradient(135deg, #fb8500 0%, #d62828 100%);
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            opacity: 0.9;
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            font-size: 1.6em;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: white;
+            transition: width 0.5s ease;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .section h2 {
+            color: #1b4332;
+            margin-bottom: 12px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #95d5b2;
+            padding-bottom: 8px;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #40916c 0%, #2d6a4f 100%);
+            color: white;
+            border: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: left;
+        }
+
+        .action-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .action-btn:disabled {
+            background: #999;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .action-btn.passive {
+            background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+        }
+
+        .action-desc {
+            font-size: 0.8em;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .research-tree {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .research-item {
+            background: white;
+            border: 2px solid #95d5b2;
+            border-radius: 8px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .research-item:hover:not(.unlocked):not(.locked) {
+            background: #d8f3dc;
+            transform: scale(1.05);
+        }
+
+        .research-item.unlocked {
+            background: #2d6a4f;
+            color: white;
+            border-color: #2d6a4f;
+        }
+
+        .research-item.locked {
+            background: #e9ecef;
+            color: #6c757d;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .research-name {
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 4px;
+        }
+
+        .research-cost {
+            font-size: 0.8em;
+            opacity: 0.8;
+        }
+
+        .passive-sources {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+
+        .passive-source-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid #ffe5a1;
+        }
+
+        .passive-source-item:last-child {
+            border-bottom: none;
+        }
+
+        .event-log {
+            background: white;
+            border: 2px solid #95d5b2;
+            border-radius: 10px;
+            padding: 15px;
+            height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+
+        .log-entry {
+            padding: 6px;
+            margin-bottom: 6px;
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .log-entry.action { background: #d8f3dc; border-left: 3px solid #52b788; }
+        .log-entry.event { background: #fff3cd; border-left: 3px solid #ffc107; }
+        .log-entry.disaster { background: #f8d7da; border-left: 3px solid #dc3545; }
+        .log-entry.political { background: #e7f3ff; border-left: 3px solid #1976d2; }
+        .log-entry.income { background: #e8f5e9; border-left: 3px solid #4caf50; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            text-align: center;
+        }
+
+        .modal-content h2 {
+            color: #1b4332;
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .modal-btn {
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .modal-btn:hover {
+            background: #1b4332;
+        }
+
+        .modal-btn.secondary {
+            background: #6c757d;
+        }
+
+        .party-selector {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .party-option {
+            flex: 1;
+            padding: 15px;
+            border: 3px solid #95d5b2;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .party-option:hover {
+            background: #d8f3dc;
+            transform: scale(1.05);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .summary-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #2d6a4f;
+        }
+
+        .end-turn-btn {
+            background: linear-gradient(135deg, #2d6a4f 0%, #1b4332 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .end-turn-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: #e9ecef;
+            border: none;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            background: #2d6a4f;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            z-index: 999;
+            animation: slideIn 0.5s ease;
+            max-width: 350px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 EcoEmpire: Ultimate Climate Strategy</h1>
+            <div class="year-display">Year: <span id="current-year">2025</span></div>
+            <div class="difficulty-badge" id="difficulty-badge">Normal</div>
+        </header>
+
+        <div class="income-display">
+            <h3>💰 Economic Overview</h3>
+            <div style="font-size: 1.8em; font-weight: bold; margin: 10px 0;">
+                Total Income: <span id="total-income">+$10</span>/turn
+            </div>
+            <div class="income-breakdown">
+                <div class="income-item">
+                    <div>Base Income</div>
+                    <div style="font-weight: bold;"><span id="base-income">+$10</span></div>
+                </div>
+                <div class="income-item">
+                    <div>Passive Income</div>
+                    <div style="font-weight: bold;"><span id="passive-income">$0</span></div>
+                </div>
+                <div class="income-item">
+                    <div>Eco Bonuses</div>
+                    <div style="font-weight: bold;"><span id="eco-bonus">$0</span></div>
+                </div>
+                <div class="income-item">
+                    <div>Approval Bonus</div>
+                    <div style="font-weight: bold;"><span id="approval-bonus">$0</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">💰 Treasury</div>
+                <div class="stat-value" id="money-stat">$100</div>
+                <div class="progress-bar"><div class="progress-fill" id="money-bar"></div></div>
+            </div>
+            <div class="stat-card" id="co2-card">
+                <div class="stat-label">⚡ CO₂ (ppm)</div>
+                <div class="stat-value" id="co2-stat">400</div>
+                <div class="progress-bar"><div class="progress-fill" id="co2-bar"></div></div>
+            </div>
+            <div class="stat-card" id="temp-card">
+                <div class="stat-label">🌡️ Temperature</div>
+                <div class="stat-value" id="temp-stat">+1.0°C</div>
+                <div class="progress-bar"><div class="progress-fill" id="temp-bar"></div></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">😊 Approval</div>
+                <div class="stat-value" id="approval-stat">70%</div>
+                <div class="progress-bar"><div class="progress-fill" id="approval-bar"></div></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">🌿 Ecosystem</div>
+                <div class="stat-value" id="ecosystem-stat">80%</div>
+                <div class="progress-bar"><div class="progress-fill" id="ecosystem-bar"></div></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">🧠 Awareness</div>
+                <div class="stat-value" id="awareness-stat">60%</div>
+                <div class="progress-bar"><div class="progress-fill" id="awareness-bar"></div></div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="section">
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('actions')">Actions</button>
+                    <button class="tab" onclick="switchTab('passive')">Investments</button>
+                    <button class="tab" onclick="switchTab('research')">Research</button>
+                </div>
+                
+                <div id="actions-tab" class="tab-content active">
+                    <div class="actions-grid">
+                        <button class="action-btn" onclick="investRenewables()">
+                            🌱 Renewables
+                            <div class="action-desc">−$20 | −3 CO₂</div>
+                        </button>
+                        <button class="action-btn" onclick="expandIndustry()">
+                            🏭 Industry
+                            <div class="action-desc">+$30 | +10 CO₂</div>
+                        </button>
+                        <button class="action-btn" onclick="reforest()">
+                            🌳 Reforest
+                            <div class="action-desc">−$15 | −5 CO₂ | +Eco</div>
+                        </button>
+                        <button class="action-btn" onclick="manageResources()">
+                            💧 Conserve Water
+                            <div class="action-desc">−$10 | Restore resources</div>
+                        </button>
+                        <button class="action-btn" onclick="educateCitizens()">
+                            📚 Education
+                            <div class="action-desc">−$15 | +Awareness</div>
+                        </button>
+                        <button class="action-btn" onclick="subsidizeEVs()">
+                            🚗 EVs
+                            <div class="action-desc">−$10 | +5 approval | −1 CO₂</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="passive-tab" class="tab-content">
+                    <p style="margin-bottom: 15px; color: #666;">Build passive income sources that generate money each turn.</p>
+                    <div class="passive-sources" id="active-passive-sources">
+                        <strong>Active Income Sources:</strong>
+                        <div id="passive-list" style="margin-top: 10px;">
+                            <em>No passive income sources yet</em>
+                        </div>
+                    </div>
+                    <div class="actions-grid">
+                        <button class="action-btn passive" onclick="buildSolarFarms()">
+                            ☀️ Solar Farms
+                            <div class="action-desc">−$60 | +$8/turn (3 turns)</div>
+                        </button>
+                        <button class="action-btn passive" onclick="buildEcoTourism()">
+                            🏖️ Eco Tourism
+                            <div class="action-desc">−$50 | +$6/turn (2 turns)</div>
+                        </button>
+                        <button class="action-btn passive" onclick="issueGreenBonds()">
+                            📜 Green Bonds
+                            <div class="action-desc">−$40 | +$5/turn (2 turns)</div>
+                        </button>
+                        <button class="action-btn passive" onclick="buildWindFarms()">
+                            💨 Wind Farms
+                            <div class="action-desc">−$55 | +$7/turn (3 turns)</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="research-tab" class="tab-content">
+                    <p style="margin-bottom: 15px; color: #666;">Research upgrades that enhance your nation's capabilities.</p>
+                    <div class="research-tree" id="research-tree"></div>
+                </div>
+
+                <button class="end-turn-btn" onclick="endTurn()">⏭️ End Turn</button>
+            </div>
+
+            <div class="section">
+                <h2>📜 Event Log</h2>
+                <div class="event-log" id="event-log">
+                    <div class="log-entry action">🎮 Welcome to EcoEmpire Ultimate! Learn the basics in the tutorial.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tutorial Modal -->
+    <div class="modal" id="tutorial-modal" style="display: flex;">
+        <div class="modal-content" style="max-width: 700px; text-align: left;">
+            <h2 style="text-align: center;">🌍 Welcome to EcoEmpire!</h2>
+            
+            <div style="background: #e7f3ff; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                <h3 style="color: #1976d2; margin-bottom: 10px;">🎯 Your Mission</h3>
+                <p>Lead your nation from 2025 to 2050 while balancing economic prosperity with environmental sustainability. <strong>Reach 2050 without exceeding +2°C global warming</strong> while maintaining positive approval and resources.</p>
+            </div>
+
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                <h3 style="color: #1b4332; margin-bottom: 10px;">📊 Core Statistics</h3>
+                <ul style="line-height: 1.8; margin-left: 20px;">
+                    <li><strong>💰 Treasury:</strong> Your nation's funds. Needed for all actions and investments.</li>
+                    <li><strong>⚡ CO₂ (ppm):</strong> Atmospheric carbon dioxide. Rises naturally but your actions control the rate.</li>
+                    <li><strong>🌡️ Temperature:</strong> Global warming above pre-industrial levels. Stay below +2°C!</li>
+                    <li><strong>😊 Approval:</strong> Public support. High approval generates bonus income. Low approval causes protests.</li>
+                    <li><strong>🌿 Ecosystem:</strong> Environmental health. Affects disaster frequency and generates bonuses.</li>
+                    <li><strong>🧠 Awareness:</strong> How much citizens understand climate change. Affects policy popularity.</li>
+                </ul>
+            </div>
+
+            <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                <h3 style="color: #856404; margin-bottom: 10px;">🎮 Game Mechanics</h3>
+                <p><strong>Actions Tab:</strong> Quick decisions that immediately affect your nation. Use these to respond to changing conditions.</p>
+                <p><strong>Investments Tab:</strong> Build passive income sources that generate money every turn after construction.</p>
+                <p><strong>Research Tab:</strong> Unlock permanent upgrades that enhance your capabilities and reduce costs.</p>
+                <p><strong>Income System:</strong> Earn money from base income, passive sources, environmental bonuses, and high approval!</p>
+            </div>
+
+            <div style="background: #d4edda; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                <h3 style="color: #155724; margin-bottom: 10px;">💡 Strategy Tips</h3>
+                <ul style="line-height: 1.8; margin-left: 20px;">
+                    <li>Early investments in passive income pay off over 25 years</li>
+                    <li>Research upgrades create powerful synergies</li>
+                    <li>Environmental stability generates economic bonuses</li>
+                    <li>Every 0.1°C matters - small choices compound over time</li>
+                    <li>Balance short-term needs with long-term sustainability</li>
+                </ul>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="modal-btn" onclick="showDifficultySelect()">Let's Begin! 🚀</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Difficulty Selection Modal -->
+    <div class="modal" id="difficulty-modal">
+        <div class="modal-content">
+            <h2>Select Difficulty</h2>
+            <p>Choose your economic and environmental challenge level.</p>
+            <div class="party-selector">
+                <div class="party-option" onclick="startGame('easy')">
+                    <h3>🌱 Easy</h3>
+                    <p><strong>+$20/turn base</strong><br>Passive income: 1 turn<br>Event rewards: +50%<br>Low disasters</p>
+                </div>
+                <div class="party-option" onclick="startGame('normal')">
+                    <h3>⚖️ Normal</h3>
+                    <p><strong>+$10/turn base</strong><br>Passive income: 2 turns<br>Standard rewards<br>Balanced</p>
+                </div>
+                <div class="party-option" onclick="startGame('hard')">
+                    <h3>🔥 Hard</h3>
+                    <p><strong>+$0/turn base</strong><br>Passive income: 3 turns<br>Event rewards: -25%<br>High disasters</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Notification -->
+    <div id="notification-container"></div>
+
+    <!-- Election Modal -->
+    <div class="modal" id="election-modal">
+        <div class="modal-content">
+            <h2>🗳️ National Election</h2>
+            <p id="election-text">Choose your policy platform for the next term:</p>
+            <div id="election-choices"></div>
+        </div>
+    </div>
+
+    <!-- Random Event Modal -->
+    <div class="modal" id="reward-modal">
+        <div class="modal-content">
+            <h2 id="reward-title">🎉 Special Event!</h2>
+            <p id="reward-text"></p>
+            <button class="modal-btn" onclick="closeRewardModal()">Excellent!</button>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div class="modal" id="game-over-modal">
+        <div class="modal-content">
+            <h2 id="game-over-title">Game Over</h2>
+            <p id="game-over-message"></p>
+            <div id="summary-content"></div>
+            <button class="modal-btn" onclick="restartGame()">🔄 Play Again</button>
+        </div>
+    </div>
+
+    <script>
+        // Game State
+        let gameState = {
+            year: 2025,
+            money: 100,
+            co2: 400,
+            temp: 1.0,
+            approval: 70,
+            ecosystem: 80,
+            awareness: 60,
+            cooperation: 50,
+            techMultiplier: 1.0,
+            difficulty: 'normal',
+            baseIncome: 10,
+            passiveIncomes: [],
+            research: {},
+            lastElection: 2025,
+            totalWealth: 0,
+            approvalHistory: [],
+            carbonCredits: 0
+        };
+
+        const difficultySettings = {
+            easy: { 
+                baseIncome: 20, 
+                passiveDelay: 1, 
+                eventRewardMult: 1.5, 
+                disasterMult: 0.5,
+                tempMult: 0.7
+            },
+            normal: { 
+                baseIncome: 10, 
+                passiveDelay: 2, 
+                eventRewardMult: 1.0, 
+                disasterMult: 1.0,
+                tempMult: 1.0
+            },
+            hard: { 
+                baseIncome: 0, 
+                passiveDelay: 3, 
+                eventRewardMult: 0.75, 
+                disasterMult: 1.5,
+                tempMult: 1.4
+            }
+        };
+
+        const researchUpgrades = {
+            renewableEfficiency: { 
+                name: '🌞 Renewable Efficiency', 
+                cost: 40, 
+                desc: 'Reduce renewable investment costs by 25%',
+                effect: 'renewableCost'
+            },
+            automation: { 
+                name: '🤖 Automation', 
+                cost: 50, 
+                desc: 'Increase industry profits by 20%',
+                effect: 'industryBonus'
+            },
+            sustainableFinance: { 
+                name: '💹 Sustainable Finance', 
+                cost: 45, 
+                desc: 'Reduce all costs by 10%',
+                effect: 'costReduction'
+            },
+            innovationFund: { 
+                name: '🚀 Innovation Fund', 
+                cost: 60, 
+                desc: 'Double passive income yields',
+                effect: 'passiveDouble'
+            },
+            carbonCapture: { 
+                name: '🌫️ Carbon Capture', 
+                cost: 55, 
+                desc: 'Reduce CO₂ by 15 and improve tech',
+                effect: 'carbonTech'
+            },
+            greenEconomy: { 
+                name: '🌿 Green Economy', 
+                cost: 50, 
+                desc: 'Environmental bonuses increased by 50%',
+                effect: 'ecoBonus'
+            }
+        };
+
+        const rewardEvents = [
+            {
+                name: 'Global Climate Grant',
+                prob: 0.03,
+                exec: () => {
+                    const amount = Math.floor(100 * difficultySettings[gameState.difficulty].eventRewardMult);
+                    gameState.money += amount;
+                    showNotification(`💰 Global Climate Grant: +$${amount}!`);
+                    addLog(`💰 Received international climate grant worth $${amount}!`, 'income');
+                }
+            },
+            {
+                name: 'Tech Startup Boom',
+                prob: 0.04,
+                exec: () => {
+                    const amount = Math.floor(10 * difficultySettings[gameState.difficulty].eventRewardMult);
+                    gameState.passiveIncomes.push({
+                        name: 'Tech Boom',
+                        amount: amount,
+                        duration: 5,
+                        turnsLeft: 5
+                    });
+                    showNotification(`🚀 Tech Startup Boom: +$${amount}/turn for 5 turns!`);
+                    addLog(`🚀 Green tech boom generates $${amount} per turn for 5 years!`, 'income');
+                }
+            },
+            {
+                name: 'International Aid',
+                prob: 0.05,
+                condition: () => gameState.co2 < 420,
+                exec: () => {
+                    const amount = Math.floor(50 * difficultySettings[gameState.difficulty].eventRewardMult);
+                    gameState.money += amount;
+                    showNotification(`🌍 International Aid: +$${amount} for low emissions!`);
+                    addLog(`🌍 International community rewards emission reductions with $${amount}!`, 'income');
+                }
+            },
+            {
+                name: 'Carbon Credit Windfall',
+                prob: 0.04,
+                condition: () => gameState.ecosystem > 75,
+                exec: () => {
+                    const credits = Math.floor(30 * difficultySettings[gameState.difficulty].eventRewardMult);
+                    gameState.carbonCredits += credits;
+                    showNotification(`🌱 Carbon Credit Windfall: +$${credits} from healthy ecosystem!`);
+                    addLog(`🌱 High ecosystem health generates $${credits} in carbon credits!`, 'income');
+                }
+            },
+            {
+                name: 'Renewable Energy Prize',
+                prob: 0.03,
+                condition: () => gameState.research.renewableEfficiency,
+                exec: () => {
+                    const amount = Math.floor(75 * difficultySettings[gameState.difficulty].eventRewardMult);
+                    gameState.money += amount;
+                    showNotification(`🏆 Won Renewable Energy Prize: +$${amount}!`);
+                    addLog(`🏆 Nation awarded international renewable energy prize worth $${amount}!`, 'income');
+                }
+            },
+            {
+                name: 'Private Investment Wave',
+                prob: 0.06,
+                exec: () => {
+                    const amount = Math.floor(35 * difficultySettings[gameState.difficulty].eventRewardMult);
+                    gameState.money += amount;
+                    gameState.approval += 3;
+                    showNotification(`💼 Private Investment: +$${amount} & +3 approval!`);
+                    addLog(`💼 Private sector invests heavily in green infrastructure: +$${amount}!`, 'income');
+                }
+            },
+            {
+                name: 'Scientific Breakthrough',
+                prob: 0.04,
+                exec: () => {
+                    gameState.techMultiplier += 0.2;
+                    gameState.co2 -= 8;
+                    showNotification(`🧬 Scientific Breakthrough: +20% tech & -8 CO₂!`);
+                    addLog(`🧬 Major scientific breakthrough boosts climate technology!`, 'event');
+                }
+            },
+            {
+                name: 'Green Tourism Boom',
+                prob: 0.05,
+                condition: () => gameState.temp < 1.5,
+                exec: () => {
+                    const amount = Math.floor(40 * difficultySettings[gameState.difficulty].eventRewardMult);
+                    gameState.money += amount;
+                    showNotification(`🏖️ Eco-Tourism Boom: +$${amount}!`);
+                    addLog(`🏖️ Stable climate attracts eco-tourists generating $${amount}!`, 'income');
+                }
+            },
+            {
+                name: 'Efficiency Innovation',
+                prob: 0.04,
+                exec: () => {
+                    gameState.co2 -= 10;
+                    const amount = Math.floor(25 * difficultySettings[gameState.difficulty].eventRewardMult);
+                    gameState.money += amount;
+                    showNotification(`⚡ Efficiency Innovation: -10 CO₂ & +$${amount}!`);
+                    addLog(`⚡ Energy efficiency breakthrough saves money and reduces emissions!`, 'income');
+                }
+            },
+            {
+                name: 'Global Cooperation Fund',
+                prob: 0.03,
+                condition: () => gameState.cooperation > 70,
+                exec: () => {
+                    const amount = Math.floor(80 * difficultySettings[gameState.difficulty].eventRewardMult);
+                    gameState.money += amount;
+                    showNotification(`🤝 Cooperation Fund: +$${amount}!`);
+                    addLog(`🤝 High global cooperation unlocks special funding: +$${amount}!`, 'income');
+                }
+            }
+        ];
+
+        // Initialize game
+        function showDifficultySelect() {
+            document.getElementById('tutorial-modal').style.display = 'none';
+            document.getElementById('difficulty-modal').style.display = 'flex';
+        }
+
+        function startGame(difficulty) {
+            gameState.difficulty = difficulty;
+            gameState.baseIncome = difficultySettings[difficulty].baseIncome;
+            
+            document.getElementById('difficulty-badge').textContent = 
+                difficulty.charAt(0).toUpperCase() + difficulty.slice(1);
+            document.getElementById('difficulty-badge').style.background = 
+                difficulty === 'easy' ? '#52b788' : difficulty === 'normal' ? '#fb8500' : '#d62828';
+            
+            document.getElementById('difficulty-modal').style.display = 'none';
+            initializeUI();
+            updateEconomy();
+            updateDisplay();
+            updateBackground();
+            addLog(`🎮 Game started on ${difficulty} difficulty. Base income: $${gameState.baseIncome}/turn`, 'action');
+        }
+
+        function initializeUI() {
+            const researchContainer = document.getElementById('research-tree');
+            researchContainer.innerHTML = '';
+            
+            for (const [key, research] of Object.entries(researchUpgrades)) {
+                const div = document.createElement('div');
+                div.className = 'research-item' + (gameState.research[key] ? ' unlocked' : '');
+                div.innerHTML = `
+                    <div class="research-name">${research.name}</div>
+                    <div class="research-cost">$${research.cost}</div>
+                    <div style="font-size: 0.75em; margin-top: 5px; opacity: 0.8;">${research.desc}</div>
+                `;
+                div.onclick = () => unlockResearch(key);
+                researchContainer.appendChild(div);
+            }
+        }
+
+        function updatePassiveList() {
+            const listDiv = document.getElementById('passive-list');
+            
+            if (gameState.passiveIncomes.length === 0) {
+                listDiv.innerHTML = '<em>No passive income sources yet</em>';
+                return;
+            }
+            
+            listDiv.innerHTML = '';
+            gameState.passiveIncomes.forEach((source, index) => {
+                const item = document.createElement('div');
+                item.className = 'passive-source-item';
+                
+                const name = source.duration ? 
+                    `${source.name} (${source.turnsLeft} turns left)` : 
+                    source.name;
+                
+                item.innerHTML = `
+                    <span>${name}</span>
+                    <span style="color: #2d6a4f; font-weight: bold;">+$${source.amount}/turn</span>
+                `;
+                listDiv.appendChild(item);
+            });
+        }
+
+        // Actions
+        function investRenewables() {
+            let cost = 20;
+            if (gameState.research.renewableEfficiency) cost *= 0.75;
+            if (gameState.research.sustainableFinance) cost *= 0.9;
+            cost = Math.floor(cost);
+            
+            if (gameState.money < cost) {
+                addLog("❌ Insufficient funds!", "event");
+                return;
+            }
+            gameState.money -= cost;
+            gameState.co2 -= 3 * gameState.techMultiplier;
+            gameState.approval += gameState.awareness > 70 ? 3 : 1;
+            addLog(`🌱 Invested ${cost} in renewables. CO₂ reduced by ${Math.floor(3 * gameState.techMultiplier)} ppm.`, "action");
+            updateDisplay();
+        }
+
+        function expandIndustry() {
+            let profit = 30;
+            if (gameState.research.automation) profit *= 1.2;
+            profit = Math.floor(profit);
+            
+            gameState.money += profit;
+            gameState.co2 += 10;
+            gameState.ecosystem -= 3;
+            addLog(`🏭 Industry expanded. Economy boosted by ${profit}.`, "action");
+            updateDisplay();
+        }
+
+        function reforest() {
+            let cost = 15;
+            if (gameState.research.sustainableFinance) cost *= 0.9;
+            cost = Math.floor(cost);
+            
+            if (gameState.money < cost) {
+                addLog("❌ Insufficient funds!", "event");
+                return;
+            }
+            gameState.money -= cost;
+            gameState.co2 -= 5 * gameState.techMultiplier;
+            gameState.ecosystem += 5;
+            gameState.approval += 3;
+            addLog(`🌳 Reforestation program launched for ${cost}.`, "action");
+            updateDisplay();
+        }
+
+        function manageResources() {
+            let cost = 10;
+            if (gameState.research.sustainableFinance) cost *= 0.9;
+            cost = Math.floor(cost);
+            
+            if (gameState.money < cost) {
+                addLog("❌ Insufficient funds!", "event");
+                return;
+            }
+            gameState.money -= cost;
+            gameState.ecosystem += 3;
+            addLog(`💧 Conservation program implemented for ${cost}.`, "action");
+            updateDisplay();
+        }
+
+        function educateCitizens() {
+            let cost = 15;
+            if (gameState.research.sustainableFinance) cost *= 0.9;
+            cost = Math.floor(cost);
+            
+            if (gameState.money < cost) {
+                addLog("❌ Insufficient funds!", "event");
+                return;
+            }
+            gameState.money -= cost;
+            gameState.awareness = Math.min(100, gameState.awareness + 10);
+            gameState.approval += 2;
+            addLog(`📚 Education campaign launched for ${cost}. Awareness rising!`, "action");
+            updateDisplay();
+        }
+
+        function subsidizeEVs() {
+            let cost = 10;
+            if (gameState.research.sustainableFinance) cost *= 0.9;
+            cost = Math.floor(cost);
+            
+            if (gameState.money < cost) {
+                addLog("❌ Insufficient funds!", "event");
+                return;
+            }
+            gameState.money -= cost;
+            gameState.co2 -= 1;
+            gameState.approval += 5;
+            addLog(`🚗 EV subsidies rolled out for ${cost}.`, "action");
+            updateDisplay();
+        }
+
+        // Passive Income Investments
+        function buildSolarFarms() {
+            const cost = 60;
+            if (gameState.money < cost) {
+                addLog("❌ Insufficient funds to build solar farms!", "event");
+                return;
+            }
+            
+            gameState.money -= cost;
+            const delay = difficultySettings[gameState.difficulty].passiveDelay;
+            let income = 8;
+            if (gameState.research.innovationFund) income *= 2;
+            
+            gameState.passiveIncomes.push({
+                name: 'Solar Farms',
+                amount: income,
+                activeIn: delay
+            });
+            
+            addLog(`☀️ Solar farms under construction. Will generate ${income}/turn in ${delay} years.`, "action");
+            updatePassiveList();
+            updateDisplay();
+        }
+
+        function buildEcoTourism() {
+            const cost = 50;
+            if (gameState.money < cost) {
+                addLog("❌ Insufficient funds for eco-tourism!", "event");
+                return;
+            }
+            
+            gameState.money -= cost;
+            const delay = difficultySettings[gameState.difficulty].passiveDelay;
+            let income = 6;
+            if (gameState.research.innovationFund) income *= 2;
+            
+            gameState.passiveIncomes.push({
+                name: 'Eco Tourism',
+                amount: income,
+                activeIn: delay
+            });
+            
+            gameState.approval += 5;
+            addLog(`🏖️ Eco-tourism infrastructure built. Will generate ${income}/turn in ${delay} years.`, "action");
+            updatePassiveList();
+            updateDisplay();
+        }
+
+        function issueGreenBonds() {
+            const cost = 40;
+            if (gameState.money < cost) {
+                addLog("❌ Insufficient funds to issue bonds!", "event");
+                return;
+            }
+            
+            gameState.money -= cost;
+            const delay = difficultySettings[gameState.difficulty].passiveDelay;
+            let income = 5;
+            if (gameState.research.innovationFund) income *= 2;
+            
+            gameState.passiveIncomes.push({
+                name: 'Green Bonds',
+                amount: income,
+                activeIn: delay
+            });
+            
+            addLog(`📜 Green bonds issued successfully. Will generate ${income}/turn in ${delay} years.`, "action");
+            updatePassiveList();
+            updateDisplay();
+        }
+
+        function buildWindFarms() {
+            const cost = 55;
+            if (gameState.money < cost) {
+                addLog("❌ Insufficient funds to build wind farms!", "event");
+                return;
+            }
+            
+            gameState.money -= cost;
+            const delay = difficultySettings[gameState.difficulty].passiveDelay;
+            let income = 7;
+            if (gameState.research.innovationFund) income *= 2;
+            
+            gameState.passiveIncomes.push({
+                name: 'Wind Farms',
+                amount: income,
+                activeIn: delay
+            });
+            
+            gameState.co2 -= 5;
+            addLog(`💨 Wind farms under construction. Will generate ${income}/turn in ${delay} years.`, "action");
+            updatePassiveList();
+            updateDisplay();
+        }
+
+        function unlockResearch(key) {
+            const research = researchUpgrades[key];
+            if (gameState.research[key]) {
+                addLog(`ℹ️ ${research.name} already researched!`, "event");
+                return;
+            }
+            
+            if (gameState.money < research.cost) {
+                addLog(`❌ Insufficient funds for research!`, "event");
+                return;
+            }
+            
+            gameState.money -= research.cost;
+            gameState.research[key] = true;
+            
+            // Apply research effects
+            if (research.effect === 'carbonTech') {
+                gameState.co2 -= 15;
+                gameState.techMultiplier += 0.3;
+            }
+            
+            showNotification(`🔬 ${research.name} Unlocked!`);
+            addLog(`🔬 ${research.name} researched! ${research.desc}`, "action");
+            initializeUI();
+            updateDisplay();
+        }
+
+        function updateEconomy() {
+            let totalIncome = gameState.baseIncome;
+            let passiveTotal = 0;
+            let ecoBonus = 0;
+            let approvalBonus = 0;
+            
+            // Calculate passive income
+            gameState.passiveIncomes.forEach(source => {
+                if (!source.activeIn || source.activeIn <= 0) {
+                    passiveTotal += source.amount;
+                }
+            });
+            
+            // Environmental bonuses
+            if (gameState.temp < 1.5) {
+                const bonus = Math.floor(totalIncome * 0.1);
+                ecoBonus += bonus;
+                totalIncome += bonus;
+            }
+            
+            // Carbon credits from low CO₂
+            if (gameState.co2 < 400) {
+                const credits = Math.floor((400 - gameState.co2) / 10);
+                gameState.carbonCredits += credits;
+                ecoBonus += credits;
+                totalIncome += credits;
+            }
+            
+            // Ecosystem health bonus
+            if (gameState.ecosystem > 75) {
+                const ecosystemBonus = Math.floor(5 * (gameState.research.greenEconomy ? 1.5 : 1));
+                ecoBonus += ecosystemBonus;
+                totalIncome += ecosystemBonus;
+            }
+            
+            // Approval bonus
+            if (gameState.approval > 70) {
+                approvalBonus = 10;
+                totalIncome += 10;
+            }
+            
+            // Add passive income
+            totalIncome += passiveTotal;
+            
+            // Apply income
+            gameState.money += totalIncome;
+            gameState.totalWealth += totalIncome;
+            
+            // Update UI
+            document.getElementById('total-income').textContent = `+$${totalIncome}`;
+            document.getElementById('base-income').textContent = `+$${gameState.baseIncome}`;
+            document.getElementById('passive-income').textContent = `$${passiveTotal}`;
+            document.getElementById('eco-bonus').textContent = `$${ecoBonus}`;
+            document.getElementById('approval-bonus').textContent = `$${approvalBonus}`;
+            
+            if (totalIncome > gameState.baseIncome + 5) {
+                addLog(`💰 Turn income: $${totalIncome} (Base: $${gameState.baseIncome}, Passive: $${passiveTotal}, Eco: $${ecoBonus}, Approval: $${approvalBonus})`, 'income');
+            }
+        }
+
+        function endTurn() {
+            gameState.year++;
+            
+            // Update passive income timers
+            gameState.passiveIncomes = gameState.passiveIncomes.filter(source => {
+                if (source.activeIn > 0) {
+                    source.activeIn--;
+                    if (source.activeIn === 0) {
+                        showNotification(`✅ ${source.name} now generating $${source.amount}/turn!`);
+                    }
+                }
+                
+                if (source.duration) {
+                    source.turnsLeft--;
+                    if (source.turnsLeft <= 0) {
+                        addLog(`⏰ ${source.name} passive income expired.`, 'event');
+                        return false;
+                    }
+                }
+                
+                return true;
+            });
+            
+            updatePassiveList();
+            
+            // Apply income
+            updateEconomy();
+            
+            // CO₂ dynamics
+            const diffMult = difficultySettings[gameState.difficulty].tempMult;
+            let co2Increase = 8 * diffMult;
+            gameState.co2 += co2Increase;
+            
+            // Temperature
+            gameState.temp += (gameState.co2 - 400) * 0.0008 * diffMult;
+            
+            // Ecosystem
+            if (gameState.co2 > 450) gameState.ecosystem -= 1;
+            
+            // Approval
+            if (gameState.temp > 1.5) gameState.approval -= 2;
+            gameState.approvalHistory.push(gameState.approval);
+            
+            // Random reward events
+            triggerRewardEvents();
+            
+            // Disasters
+            const disasterMult = difficultySettings[gameState.difficulty].disasterMult;
+            if (gameState.temp > 1.5 && Math.random() < 0.25 * disasterMult) {
+                triggerDisaster();
+            }
+            
+            // Elections every 5 years
+            if ((gameState.year - gameState.lastElection) >= 5) {
+                triggerElection();
+            }
+            
+            // Protests if approval too low
+            if (gameState.approval < 30 && Math.random() < 0.3) {
+                gameState.money -= 15;
+                gameState.approval -= 5;
+                addLog(`🚨 Public protests disrupt economy. -$15, -5 approval.`, 'disaster');
+            }
+            
+            updateDisplay();
+            updateBackground();
+            checkGameOver();
+        }
+
+        function triggerRewardEvents() {
+            rewardEvents.forEach(event => {
+                if (Math.random() < event.prob) {
+                    if (!event.condition || event.condition()) {
+                        event.exec();
+                    }
+                }
+            });
+        }
+
+        function triggerDisaster() {
+            const disasters = [
+                () => {
+                    gameState.money -= 25;
+                    gameState.approval -= 8;
+                    addLog("🌊 Coastal flooding causes severe damage.", "disaster");
+                },
+                () => {
+                    gameState.money -= 15;
+                    gameState.approval -= 10;
+                    addLog("🌵 Drought threatens food security.", "disaster");
+                },
+                () => {
+                    gameState.money -= 20;
+                    gameState.co2 += 5;
+                    gameState.ecosystem -= 5;
+                    addLog("🔥 Wildfire destroys forests and releases carbon.", "disaster");
+                }
+            ];
+            
+            disasters[Math.floor(Math.random() * disasters.length)]();
+        }
+
+        function triggerElection() {
+            gameState.lastElection = gameState.year;
+            
+            const choices = [
+                {
+                    name: '🌱 Green New Deal',
+                    effect: () => {
+                        gameState.co2 -= 15;
+                        gameState.money -= 30;
+                        gameState.approval += gameState.awareness > 70 ? 10 : -5;
+                        addLog('🗳️ Green New Deal enacted. Bold climate action!', 'political');
+                    }
+                },
+                {
+                    name: '💼 Economic Growth',
+                    effect: () => {
+                        gameState.money += 50;
+                        gameState.co2 += 15;
+                        gameState.approval += gameState.awareness < 50 ? 10 : -5;
+                        addLog('🗳️ Economic growth platform wins. Industry booming!', 'political');
+                    }
+                },
+                {
+                    name: '⚖️ Balanced Approach',
+                    effect: () => {
+                        gameState.money += 10;
+                        gameState.co2 -= 5;
+                        gameState.approval += 5;
+                        addLog('🗳️ Balanced platform maintains steady progress.', 'political');
+                    }
+                }
+            ];
+            
+            const modalContent = document.getElementById('election-choices');
+            modalContent.innerHTML = '';
+            
+            choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'modal-btn';
+                btn.textContent = choice.name;
+                btn.onclick = () => {
+                    choice.effect();
+                    document.getElementById('election-modal').style.display = 'none';
+                };
+                modalContent.appendChild(btn);
+            });
+            
+            document.getElementById('election-modal').style.display = 'flex';
+        }
+
+        function showNotification(message) {
+            const container = document.getElementById('notification-container');
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.textContent = message;
+            container.appendChild(notif);
+            
+            setTimeout(() => {
+                notif.style.opacity = '0';
+                setTimeout(() => notif.remove(), 500);
+            }, 3000);
+        }
+
+        function closeRewardModal() {
+            document.getElementById('reward-modal').style.display = 'none';
+        }
+
+        function updateDisplay() {
+            document.getElementById('current-year').textContent = gameState.year;
+            document.getElementById('money-stat').textContent = `$${Math.floor(gameState.money)}`;
+            document.getElementById('co2-stat').textContent = Math.floor(gameState.co2);
+            document.getElementById('temp-stat').textContent = `+${gameState.temp.toFixed(2)}°C`;
+            document.getElementById('approval-stat').textContent = `${Math.floor(gameState.approval)}%`;
+            document.getElementById('ecosystem-stat').textContent = `${Math.floor(gameState.ecosystem)}%`;
+            document.getElementById('awareness-stat').textContent = `${Math.floor(gameState.awareness)}%`;
+            
+            // Progress bars
+            document.getElementById('money-bar').style.width = `${Math.min(Math.max(gameState.money / 2, 0), 100)}%`;
+            document.getElementById('co2-bar').style.width = `${Math.min((gameState.co2 - 350) / 3, 100)}%`;
+            document.getElementById('temp-bar').style.width = `${(gameState.temp / 2) * 100}%`;
+            document.getElementById('approval-bar').style.width = `${gameState.approval}%`;
+            document.getElementById('ecosystem-bar').style.width = `${gameState.ecosystem}%`;
+            document.getElementById('awareness-bar').style.width = `${gameState.awareness}%`;
+            
+            document.getElementById('temp-card').classList.toggle('warning', gameState.temp > 1.7);
+            document.getElementById('co2-card').classList.toggle('warning', gameState.co2 > 480);
+        }
+
+        function updateBackground() {
+            const tempRatio = gameState.temp / 2.0;
+            let r, g, b;
+
+            if (tempRatio < 0.5) {
+                r = Math.floor(223 + (251 - 223) * (tempRatio * 2));
+                g = Math.floor(245 + (233 - 245) * (tempRatio * 2));
+                b = Math.floor(227 + (161 - 227) * (tempRatio * 2));
+            } else {
+                r = Math.floor(251 + (244 - 251) * ((tempRatio - 0.5) * 2));
+                g = Math.floor(233 + (162 - 233) * ((tempRatio - 0.5) * 2));
+                b = Math.floor(161 + (97 - 161) * ((tempRatio - 0.5) * 2));
+            }
+
+            document.body.style.background = `linear-gradient(to bottom, rgb(${r}, ${g}, ${b}), rgb(${Math.max(r - 30, 0)}, ${Math.max(g - 30, 0)}, ${Math.max(b - 30, 0)}))`;
+        }
+
+        function addLog(message, type = "action") {
+            const logDiv = document.getElementById('event-log');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.textContent = message;
+            logDiv.insertBefore(entry, logDiv.firstChild);
+
+            while (logDiv.children.length > 30) {
+                logDiv.removeChild(logDiv.lastChild);
+            }
+        }
+
+        function checkGameOver() {
+            let gameOver = false;
+            let message = '';
+            let isWin = false;
+
+            if (gameState.year >= 2050 && gameState.temp < 2.0 && gameState.approval > 0 && gameState.money > 0) {
+                gameOver = true;
+                isWin = true;
+                message = `🌍 Victory! You saved the planet with +${gameState.temp.toFixed(2)}°C warming. Your economic and environmental balance secured a sustainable future!`;
+            } else if (gameState.temp >= 2.0) {
+                gameOver = true;
+                message = `🔥 Climate catastrophe! +${gameState.temp.toFixed(2)}°C triggered irreversible tipping points.`;
+            } else if (gameState.money <= -50) {
+                gameOver = true;
+                message = `💸 Economic collapse! Severe debt crisis ended your governance.`;
+            } else if (gameState.approval <= 0) {
+                gameOver = true;
+                message = `😡 Government overthrown by popular uprising!`;
+            }
+
+            if (gameOver) {
+                endGame(message, isWin);
+            }
+        }
+
+        function endGame(message, isWin) {
+            const modal = document.getElementById('game-over-modal');
+            const title = document.getElementById('game-over-title');
+            const msgDiv = document.getElementById('game-over-message');
+            const summaryDiv = document.getElementById('summary-content');
+
+            title.textContent = isWin ? '🎉 Victory!' : '💀 Game Over';
+            title.style.color = isWin ? '#2d6a4f' : '#d62828';
+            msgDiv.textContent = message;
+
+            const avgApproval = gameState.approvalHistory.reduce((a,b) => a+b, 0) / gameState.approvalHistory.length;
+            const passiveCount = gameState.passiveIncomes.filter(s => !s.activeIn || s.activeIn <= 0).length;
+            const researchCount = Object.keys(gameState.research).length;
+
+            summaryDiv.innerHTML = `
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <strong>📊 Economic Report</strong>
+                        <div style="margin-top: 10px;">
+                            Final Wealth: $${Math.floor(gameState.money)}<br>
+                            Total Earned: $${Math.floor(gameState.totalWealth)}<br>
+                            Carbon Credits: $${gameState.carbonCredits}<br>
+                            Passive Sources: ${passiveCount}
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <strong>🌍 Environmental Report</strong>
+                        <div style="margin-top: 10px;">
+                            Final Temp: +${gameState.temp.toFixed(2)}°C<br>
+                            CO₂ Level: ${Math.floor(gameState.co2)} ppm<br>
+                            Ecosystem: ${Math.floor(gameState.ecosystem)}%<br>
+                            Research: ${researchCount} upgrades
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <strong>👥 Social Report</strong>
+                        <div style="margin-top: 10px;">
+                            Final Approval: ${Math.floor(gameState.approval)}%<br>
+                            Avg Approval: ${Math.floor(avgApproval)}%<br>
+                            Awareness: ${Math.floor(gameState.awareness)}%<br>
+                            Years Survived: ${gameState.year - 2025}
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <strong>🎯 Key Takeaway</strong>
+                        <div style="margin-top: 10px;">
+                            ${isWin ? 
+                                'Your balanced approach to economic growth and environmental protection created a sustainable model for the future!' : 
+                                'Climate governance requires balancing immediate needs with long-term planetary health. Every decision compounds over time.'}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.style.display = 'flex';
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tab + '-tab').classList.add('active');
+        }
+
+        function restartGame() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>
